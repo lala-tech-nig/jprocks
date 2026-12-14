@@ -57,9 +57,14 @@ async function startServer() {
   try {
     await connectDB();
     await seedIfEmpty();
-    app.listen(PORT, () => {
-      console.log(`[Server] JP Rocks International running at http://localhost:${PORT}`);
-      console.log(`[Server] Admin CMS Portal at http://localhost:${PORT}/admin.html`);
+    const server = app.listen(PORT, '0.0.0.0', () => {
+      console.log(`[Server] JP Rocks International running on port ${PORT}`);
+      console.log(`[Server] Admin CMS Portal available at /admin.html`);
+    });
+
+    process.on('SIGTERM', () => {
+      console.log('[Server] SIGTERM received, shutting down gracefully...');
+      server.close(() => process.exit(0));
     });
   } catch (err) {
     console.error('[Startup Failed]', err.message);
