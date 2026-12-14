@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="900" height="680">
+  <defs>
+    <linearGradient id="shBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE7E9"/>
+    </linearGradient>
+    <linearGradient id="goldM" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E6C98C"/>
+      <stop offset="50%" stop-color="#C59B48"/>
+      <stop offset="100%" stop-color="#9B752A"/>
+    </linearGradient>
+    <filter id="mShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#220A0E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="900" height="680" fill="url(#shBg)"/>
+  <g stroke="#E1D6DA" stroke-width="1.5">
+    <line x1="0" y1="170" x2="900" y2="170"/><line x1="0" y1="340" x2="900" y2="340"/><line x1="0" y1="510" x2="900" y2="510"/>
+    <line x1="225" y1="0" x2="225" y2="680"/><line x1="450" y1="0" x2="450" y2="680"/><line x1="675" y1="0" x2="675" y2="680"/>
+  </g>
+  <rect x="270" y="70" width="360" height="540" rx="16" fill="#721C24" opacity="0.08"/>
+
+  <g filter="url(#mShadow)">
+    <!-- Vertical Riser Pipe -->
+    <rect x="440" y="135" width="20" height="330" rx="10" fill="url(#goldM)"/>
+    <!-- Overhead Arm & Rain Head -->
+    <path d="M450 140 Q450 105 400 105 L330 105" fill="none" stroke="url(#goldM)" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="330" cy="135" rx="95" ry="18" fill="url(#goldM)"/>
+    <ellipse cx="330" cy="141" rx="84" ry="12" fill="#FFFFFF" opacity="0.65"/>
+    <!-- Thermostatic Mixer Bar -->
+    <rect x="355" y="435" width="190" height="36" rx="18" fill="url(#goldM)"/>
+    <rect x="340" y="430" width="30" height="46" rx="6" fill="#2A2224"/>
+    <rect x="530" y="430" width="30" height="46" rx="6" fill="#2A2224"/>
+    <!-- Handheld Shower Wand -->
+    <rect x="575" y="275" width="14" height="130" rx="7" fill="url(#goldM)"/>
+    <circle cx="582" cy="272" r="22" fill="url(#goldM)"/>
+    <path d="M510 470 Q560 555 582 405" fill="none" stroke="#8C6D32" stroke-width="6" stroke-dasharray="4 3"/>
+  </g>
+</svg>

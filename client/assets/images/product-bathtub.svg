@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="900" height="680">
+  <defs>
+    <linearGradient id="tubBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE8EA"/>
+    </linearGradient>
+    <linearGradient id="tubBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4DCE0"/>
+    </linearGradient>
+    <filter id="tShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#290C11" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="900" height="680" fill="url(#tubBg)"/>
+  <rect x="0" y="485" width="900" height="195" fill="#EAE2E5"/>
+  <rect x="520" y="75" width="290" height="410" rx="12" fill="#721C24" opacity="0.9"/>
+
+  <g filter="url(#tShadow)">
+    <path d="M165 340 L675 340 C668 448 615 492 545 492 L295 492 C225 492 172 448 165 340 Z" fill="url(#tubBody)" stroke="#D9CDD1" stroke-width="2"/>
+    <ellipse cx="420" cy="340" rx="255" ry="26" fill="#FFFFFF" stroke="#DFD3D7" stroke-width="2"/>
+    <ellipse cx="420" cy="342" rx="228" ry="17" fill="#EFE7EA"/>
+  </g>
+  <rect x="130" y="210" width="14" height="282" rx="7" fill="#C59B48"/>
+  <path d="M137 212 Q137 185 170 185 L198 185 L198 205" fill="none" stroke="#C59B48" stroke-width="10" stroke-linecap="round"/>
+</svg>

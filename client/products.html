@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | JP Rocks International</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="eyebrow">Catalog &amp; Solutions</div>
+          <h1 class="heading-xl" id="productsBannerTitle">Our Product Catalog</h1>
+          <p class="lead" id="productsBannerSubtitle" style="max-width: 740px;"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-toolbar" data-reveal="up">
+            <div class="filter-pills" id="productCategoryFilters"></div>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="productSearchInput" placeholder="Search products, Empolo, solar..." />
+            </div>
+          </div>
+
+          <div class="grid-3" id="productsCatalogGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/products.js"></script>
+  </body>
+</html>

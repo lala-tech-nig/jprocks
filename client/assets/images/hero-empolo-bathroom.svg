@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F7"/>
+      <stop offset="55%" stop-color="#F1EAEB"/>
+      <stop offset="100%" stop-color="#E7DCE0"/>
+    </linearGradient>
+    <linearGradient id="winePanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7A1F2B"/>
+      <stop offset="100%" stop-color="#4D1119"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C787"/>
+      <stop offset="50%" stop-color="#C59B48"/>
+      <stop offset="100%" stop-color="#9A742B"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F6F4F5"/>
+      <stop offset="100%" stop-color="#E2DCDF"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2D0C12" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bgWall)"/>
+  <!-- Architectural marble wall joints -->
+  <g stroke="#DFD4D7" stroke-width="1.5" opacity="0.7">
+    <line x1="240" y1="0" x2="240" y2="560"/>
+    <line x1="560" y1="0" x2="560" y2="560"/>
+    <line x1="880" y1="0" x2="880" y2="560"/>
+    <line x1="0" y1="220" x2="1200" y2="220"/>
+    <line x1="0" y1="440" x2="1200" y2="440"/>
+  </g>
+  <!-- Subtle marble veining -->
+  <path d="M40 160 Q180 120 260 210 T480 280" fill="none" stroke="#D5C8CC" stroke-width="2" opacity="0.5"/>
+  <path d="M740 80 Q860 150 960 110 T1160 220" fill="none" stroke="#D5C8CC" stroke-width="2" opacity="0.5"/>
+
+  <!-- Wine fluted feature accent panel -->
+  <rect x="680" y="60" width="380" height="500" rx="14" fill="url(#winePanel)" filter="url(#softShadow)"/>
+  <g stroke="#8F2A38" stroke-width="2" opacity="0.5">
+    <line x1="710" y1="60" x2="710" y2="560"/><line x1="740" y1="60" x2="740" y2="560"/>
+    <line x1="770" y1="60" x2="770" y2="560"/><line x1="800" y1="60" x2="800" y2="560"/>
+    <line x1="830" y1="60" x2="830" y2="560"/><line x1="860" y1="60" x2="860" y2="560"/>
+    <line x1="890" y1="60" x2="890" y2="560"/><line x1="920" y1="60" x2="920" y2="560"/>
+    <line x1="950" y1="60" x2="950" y2="560"/><line x1="980" y1="60" x2="980" y2="560"/>
+    <line x1="1010" y1="60" x2="1010" y2="560"/><line x1="1040" y1="60" x2="1040" y2="560"/>
+  </g>
+
+  <!-- Floor -->
+  <polygon points="0,560 1200,560 1200,760 0,760" fill="#ECE6E8"/>
+  <line x1="0" y1="560" x2="1200" y2="560" stroke="#D6C9CD" stroke-width="2"/>
+
+  <!-- Illuminated Oval Mirror -->
+  <ellipse cx="870" cy="240" rx="105" ry="145" fill="#F9F6F7" stroke="url(#goldGrad)" stroke-width="6" filter="url(#softShadow)"/>
+  <ellipse cx="870" cy="240" rx="92" ry="132" fill="#FFFFFF" opacity="0.88"/>
+  <path d="M815 160 L920 265 M805 200 L895 290" stroke="#EAE1E4" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Floating Vanity & Vessel Basin -->
+  <rect x="705" y="420" width="330" height="72" rx="8" fill="#2A1F22" filter="url(#softShadow)"/>
+  <rect x="695" y="408" width="350" height="14" rx="4" fill="#FFFFFF" stroke="#E0D5D8"/>
+  <path d="M800 356 Q800 408 870 408 Q940 408 940 356 Z" fill="url(#ceramic)" stroke="#DDD2D6" stroke-width="1.5" filter="url(#softShadow)"/>
+  <!-- Brushed Gold Faucet -->
+  <path d="M905 408 L905 335 Q905 316 882 316 L872 316" fill="none" stroke="url(#goldGrad)" stroke-width="9" stroke-linecap="round"/>
+  <rect x="898" y="394" width="14" height="14" rx="3" fill="url(#goldGrad)"/>
+
+  <!-- Sculptural Freestanding Bathtub -->
+  <g filter="url(#softShadow)">
+    <path d="M135 450 L545 450 C540 535 495 572 440 572 L240 572 C185 572 140 535 135 450 Z" fill="url(#ceramic)" stroke="#DCD0D4" stroke-width="2"/>
+    <ellipse cx="340" cy="450" rx="205" ry="22" fill="#FFFFFF" stroke="#E2D7DA" stroke-width="2"/>
+    <ellipse cx="340" cy="452" rx="184" ry="14" fill="#EFE8EA"/>
+  </g>
+  <!-- Floor-mounted Gold Tub Filler -->
+  <rect x="115" y="345" width="12" height="225" rx="6" fill="url(#goldGrad)"/>
+  <path d="M121 348 Q121 325 148 325 L168 325 L168 340" fill="none" stroke="url(#goldGrad)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Rimless Smart Water Closet -->
+  <g filter="url(#softShadow)">
+    <rect x="575" y="428" width="84" height="142" rx="16" fill="url(#ceramic)" stroke="#DDD0D4" stroke-width="1.5"/>
+    <ellipse cx="617" cy="466" rx="46" ry="20" fill="#FFFFFF" stroke="#DED2D6"/>
+    <rect x="582" y="370" width="70" height="65" rx="10" fill="#FFFFFF" stroke="#DFD3D7"/>
+    <rect x="604" y="382" width="26" height="10" rx="5" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- Subtle Empolo Watermark Seal -->
+  <g transform="translate(80, 76)">
+    <rect width="230" height="44" rx="22" fill="#FFFFFF" stroke="#E6D6DA" stroke-width="1.5"/>
+    <circle cx="24" cy="22" r="8" fill="#721C24"/>
+    <text x="44" y="27" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#721C24" letter-spacing="1.5">EMPOLO SIGNATURE</text>
+  </g>
+</svg>

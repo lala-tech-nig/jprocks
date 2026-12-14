@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680">
+  <defs>
+    <linearGradient id="pBg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F8"/>
+      <stop offset="100%" stop-color="#EADEE2"/>
+    </linearGradient>
+    <linearGradient id="suit1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#252830"/>
+      <stop offset="100%" stop-color="#14161B"/>
+    </linearGradient>
+    <linearGradient id="wineTie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A2431"/>
+      <stop offset="100%" stop-color="#5C131C"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="680" fill="url(#pBg1)"/>
+  <circle cx="300" cy="270" r="210" fill="#721C24" opacity="0.06"/>
+  <circle cx="300" cy="270" r="168" fill="none" stroke="#C59B48" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- Shoulders & Tailored Suit -->
+  <path d="M95 680 C105 510 185 450 300 450 C415 450 495 510 505 680 Z" fill="url(#suit1)"/>
+  <!-- Crisp White Shirt V -->
+  <polygon points="245,450 355,450 300,595" fill="#FFFFFF"/>
+  <!-- Wine Silk Tie -->
+  <polygon points="286,465 314,465 308,605 300,625 292,605" fill="url(#wineTie)"/>
+  <polygon points="282,452 318,452 312,475 288,475" fill="#721C24"/>
+  <!-- Wine Pocket Square -->
+  <polygon points="385,540 422,528 416,552 385,552" fill="#721C24"/>
+  <!-- Suit Lapels -->
+  <polygon points="245,450 210,485 268,585 285,555" fill="#1C1F26"/>
+  <polygon points="355,450 390,485 332,585 315,555" fill="#1C1F26"/>
+
+  <!-- Neck & Head -->
+  <rect x="266" y="375" width="68" height="86" rx="28" fill="#6F442E"/>
+  <ellipse cx="300" cy="290" rx="88" ry="108" fill="#7A4B33"/>
+  <!-- Hair & Distinguished Beard -->
+  <path d="M214 270 C212 195 255 168 300 168 C345 168 388 195 386 270 C376 225 344 205 300 205 C256 205 224 225 214 270 Z" fill="#1E1A1B"/>
+  <path d="M222 315 C228 372 262 398 300 398 C338 398 372 372 378 315 C364 345 335 362 300 362 C265 362 236 345 222 315 Z" fill="#231D1E" opacity="0.88"/>
+  <!-- Glasses / Executive Detail -->
+  <rect x="242" y="272" width="48" height="30" rx="8" fill="none" stroke="#C59B48" stroke-width="3"/>
+  <rect x="310" y="272" width="48" height="30" rx="8" fill="none" stroke="#C59B48" stroke-width="3"/>
+  <line x1="290" y1="286" x2="310" y2="286" stroke="#C59B48" stroke-width="3"/>
+  <!-- Subtle Warm Smile -->
+  <path d="M275 342 Q300 356 325 342" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Monogram Seal -->
+  <g transform="translate(36, 36)">
+    <rect width="128" height="38" rx="19" fill="#FFFFFF" stroke="#E2D3D7" stroke-width="1.5"/>
+    <text x="64" y="24" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#721C24" text-anchor="middle" letter-spacing="1.5">MD / CEO</text>
+  </g>
+</svg>

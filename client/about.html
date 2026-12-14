@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | JP Rocks International</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="eyebrow">Company Profile • Founded 2014</div>
+          <h1 class="heading-xl" id="aboutBannerTitle">About JP Rocks International</h1>
+          <p class="lead" id="aboutBannerSubtitle" style="max-width: 720px;"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.5rem;">
+            <a href="/staff.html" class="btn btn-primary">Meet Leadership &amp; Staff Profiles</a>
+            <a href="/products.html" class="btn btn-outline">Explore Our Products</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Profile & Story -->
+      <section class="section">
+        <div class="container">
+          <div class="grid-2" style="gap: 3rem; align-items: start;">
+            <div data-reveal="left">
+              <div class="eyebrow">About Us</div>
+              <h2 class="heading-lg" id="aboutHeadline"></h2>
+              <div id="aboutIntroContainer" class="lead" style="display:grid; gap:1rem;"></div>
+            </div>
+            <div data-reveal="right">
+              <div class="card" style="padding: 2.25rem; background: var(--bg-surface);">
+                <div class="eyebrow">Since 2014</div>
+                <h3 class="heading-md" id="storyTitle">Our Story</h3>
+                <div id="storyParagraphs" style="display:grid; gap:1rem; color:var(--text-secondary);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission, Vision & Core Values -->
+      <section class="section section-surface">
+        <div class="container">
+          <div class="section-header-center" data-reveal="up">
+            <div class="eyebrow">Purpose &amp; Principles</div>
+            <h2 class="heading-lg">Mission, Vision &amp; Core Values</h2>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 2.5rem;">
+            <article class="card" style="padding: 2.25rem; border-top: 4px solid var(--wine);" data-reveal="up">
+              <div class="eyebrow" id="missionTitle">Mission</div>
+              <p class="lead" id="missionText" style="margin:0; color:var(--text-main);"></p>
+            </article>
+            <article class="card" style="padding: 2.25rem; border-top: 4px solid var(--gold);" data-reveal="up" data-delay="90">
+              <div class="eyebrow" id="visionTitle">Vision</div>
+              <p class="lead" id="visionText" style="margin:0; color:var(--text-main);"></p>
+            </article>
+          </div>
+
+          <div class="grid-4" id="coreValuesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Leadership Overview & MD Quote -->
+      <section class="section section-wine">
+        <div class="container">
+          <div class="md-quote-box" data-reveal="scale">
+            <div class="md-portrait">
+              <img id="aboutMdImg" src="/assets/images/staff-declan.svg" alt="High Chief Declan Oguine" />
+            </div>
+            <div>
+              <div class="eyebrow" id="aboutMdTitle">Message from the MD/CEO</div>
+              <blockquote class="md-quote-text" id="aboutMdQuote"></blockquote>
+              <strong style="display:block; font-size:1.15rem;" id="aboutMdAuthor"></strong>
+              <span style="color:#ead6da; font-size:0.92rem;" id="aboutMdRole"></span>
+              <div style="margin-top:1.4rem;">
+                <a href="/staff.html" class="btn btn-ghost-light">View All Executive &amp; Staff Profiles →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who We Serve & Why Choose Us -->
+      <section class="section">
+        <div class="container">
+          <div class="grid-2" style="gap:3rem;">
+            <div data-reveal="left">
+              <div class="eyebrow">Our Clientele</div>
+              <h2 class="heading-lg">Who We Serve</h2>
+              <div id="whoWeServeList" style="display:grid; gap:1rem; margin-top:1.5rem;"></div>
+            </div>
+            <div data-reveal="right">
+              <div class="eyebrow">Why Choose Us</div>
+              <h2 class="heading-lg">Why Choose JP Rocks International</h2>
+              <div id="whyChooseList" style="display:grid; gap:1rem; margin-top:1.5rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/about.js"></script>
+  </body>
+</html>

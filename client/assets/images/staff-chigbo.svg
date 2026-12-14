@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680">
+  <defs>
+    <linearGradient id="pBg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F8"/>
+      <stop offset="100%" stop-color="#EAE0E3"/>
+    </linearGradient>
+    <linearGradient id="suit3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D2629"/>
+      <stop offset="100%" stop-color="#191416"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="680" fill="url(#pBg3)"/>
+  <circle cx="300" cy="270" r="205" fill="#721C24" opacity="0.06"/>
+
+  <path d="M100 680 C110 515 190 452 300 452 C410 452 490 515 500 680 Z" fill="url(#suit3)"/>
+  <polygon points="248,452 352,452 300,590" fill="#FFFFFF"/>
+  <polygon points="287,466 313,466 307,600 300,620 293,600" fill="#8A2431"/>
+  <polygon points="283,454 317,454 311,475 289,475" fill="#6B1721"/>
+  <polygon points="248,452 214,485 268,582 284,552" fill="#211B1D"/>
+  <polygon points="352,452 386,485 332,582 316,552" fill="#211B1D"/>
+
+  <rect x="268" y="378" width="64" height="84" rx="26" fill="#6F442E"/>
+  <ellipse cx="300" cy="292" rx="84" ry="104" fill="#7A4C34"/>
+  <path d="M218 262 C222 195 260 174 300 174 C340 174 378 195 382 262 C368 222 338 208 300 208 C262 208 232 222 218 262 Z" fill="#1B1819"/>
+  <path d="M276 340 Q300 353 324 340" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+
+  <g transform="translate(36, 36)">
+    <rect width="196" height="38" rx="19" fill="#FFFFFF" stroke="#E2D3D7" stroke-width="1.5"/>
+    <text x="98" y="24" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#721C24" text-anchor="middle" letter-spacing="1.2">GM • PROCUREMENT</text>
+  </g>
+</svg>

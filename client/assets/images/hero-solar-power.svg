@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <linearGradient id="skyClean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F5F6"/>
+      <stop offset="100%" stop-color="#ECE3E6"/>
+    </linearGradient>
+    <linearGradient id="pvGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2B3A"/>
+      <stop offset="100%" stop-color="#0E1722"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D78E"/>
+      <stop offset="100%" stop-color="#C59B48"/>
+    </linearGradient>
+    <filter id="solShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#220A0E" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#skyClean)"/>
+  <!-- Warm Sun Aura -->
+  <circle cx="960" cy="145" r="78" fill="url(#sunGlow)" opacity="0.22"/>
+  <circle cx="960" cy="145" r="46" fill="url(#sunGlow)" opacity="0.55"/>
+
+  <!-- Ground -->
+  <rect x="0" y="560" width="1200" height="200" fill="#E6DFE2"/>
+
+  <!-- Modern House & Solar Roof -->
+  <g filter="url(#solShadow)">
+    <!-- Roof -->
+    <polygon points="140,300 470,155 780,300" fill="#2A2426"/>
+    <!-- House Body -->
+    <rect x="175" y="300" width="570" height="260" fill="#FFFFFF" stroke="#DDD2D6" stroke-width="2"/>
+    <!-- Wine Architectural Column -->
+    <rect x="175" y="300" width="48" height="260" fill="#721C24"/>
+    <!-- Windows -->
+    <rect x="265" y="345" width="160" height="120" rx="4" fill="#DCE6EE" stroke="#C5B9BE" stroke-width="3"/>
+    <rect x="465" y="345" width="160" height="120" rx="4" fill="#DCE6EE" stroke="#C5B9BE" stroke-width="3"/>
+    <!-- Solar Panels mounted on pitched roof -->
+    <g transform="translate(260, 215) rotate(-22)">
+      <rect x="0" y="0" width="210" height="96" rx="4" fill="url(#pvGrad)" stroke="#D4DCE3" stroke-width="3"/>
+      <g stroke="#45617E" stroke-width="1.5">
+        <line x1="52" y1="0" x2="52" y2="96"/><line x1="105" y1="0" x2="105" y2="96"/><line x1="158" y1="0" x2="158" y2="96"/>
+        <line x1="0" y1="32" x2="210" y2="32"/><line x1="0" y1="64" x2="210" y2="64"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Hybrid Inverter & Lithium Battery Wall Showcase -->
+  <g filter="url(#solShadow)" transform="translate(815, 225)">
+    <rect x="0" y="0" width="265" height="335" rx="14" fill="#FFFFFF" stroke="#DED2D6" stroke-width="2"/>
+    <!-- Hybrid Inverter -->
+    <rect x="40" y="28" width="185" height="128" rx="10" fill="#FAF8F9" stroke="#C7B9BE" stroke-width="2"/>
+    <rect x="40" y="28" width="185" height="24" rx="10" fill="#721C24"/>
+    <rect x="85" y="72" width="95" height="44" rx="6" fill="#18222D"/>
+    <text x="132" y="99" font-family="monospace" font-size="14" font-weight="bold" fill="#5CE1A6" text-anchor="middle">10.0 kVA</text>
+    <!-- Lithium Battery Bank -->
+    <rect x="30" y="176" width="205" height="130" rx="10" fill="#231D1F"/>
+    <rect x="44" y="192" width="177" height="12" rx="4" fill="#721C24"/>
+    <rect x="52" y="220" width="160" height="14" rx="4" fill="#3B3235"/>
+    <rect x="52" y="246" width="160" height="14" rx="4" fill="#3B3235"/>
+    <rect x="52" y="272" width="110" height="14" rx="4" fill="#C59B48"/>
+    <circle cx="204" cy="279" r="5" fill="#4AE39B"/>
+  </g>
+
+  <g transform="translate(80, 76)">
+    <rect width="265" height="44" rx="22" fill="#FFFFFF" stroke="#E4D4D8" stroke-width="1.5"/>
+    <circle cx="24" cy="22" r="8" fill="#721C24"/>
+    <text x="44" y="27" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#721C24" letter-spacing="1.4">HYBRID SOLAR &amp; LFP</text>
+  </g>
+</svg>

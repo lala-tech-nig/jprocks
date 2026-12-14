@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JP Rocks International | Building Finishes, Solar Power &amp; Real Estate</title>
+    <meta
+      name="description"
+      content="Founded in 2014, JP Rocks International delivers luxury sanitary wares, Empolo products, Turkey doors, tiles, solar power solutions, and real estate development across Nigeria."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <!-- Hero Product Carousel -->
+      <section class="hero-carousel-section" aria-label="Featured Products Carousel">
+        <div class="container">
+          <div class="hero-carousel" id="heroCarousel">
+            <div class="hero-slides" id="heroSlides"></div>
+            <div class="hero-controls">
+              <div class="hero-arrows">
+                <button class="hero-arrow-btn" id="heroPrevBtn" aria-label="Previous product slide">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button class="hero-arrow-btn" id="heroNextBtn" aria-label="Next product slide">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="hero-dots" id="heroDots"></div>
+            </div>
+            <div class="hero-progress-bar" id="heroProgressBar"></div>
+          </div>
+
+          <div class="stats-strip" id="statsStrip"></div>
+        </div>
+      </section>
+
+      <!-- About & Story Preview -->
+      <section class="section" id="aboutSection">
+        <div class="container">
+          <div class="grid-2" style="align-items: center; gap: 3.25rem;">
+            <div data-reveal="left">
+              <div class="eyebrow">Company Profile • Est. 2014</div>
+              <h2 class="heading-lg" id="aboutHeadline">A Decade of Refined Living &amp; Modern Infrastructure</h2>
+              <p class="lead" id="aboutIntro"></p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem;">
+                <a href="/about.html" class="btn btn-primary">Read Full Company Profile</a>
+                <a href="/gallery.html" class="btn btn-outline">Explore Our Showrooms</a>
+              </div>
+            </div>
+            <div data-reveal="right">
+              <div class="card" style="padding: 1rem; border-radius: var(--radius-lg);">
+                <div id="homeShowroomMedia" style="border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 11; background: var(--bg-surface);">
+                  <img
+                    src="/assets/images/showroom-lagos.svg"
+                    alt="JP Rocks International Lagos Showroom"
+                    style="width: 100%; height: 100%; object-fit: cover;"
+                  />
+                </div>
+                <div style="padding: 1.25rem 0.75rem 0.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                  <div>
+                    <strong style="color: var(--wine); display: block;">Lagos • Owerri • Port Harcourt</strong>
+                    <span style="font-size: 0.86rem; color: var(--text-muted);">Showrooms, Logistics &amp; Project Consultation Hubs</span>
+                  </div>
+                  <a href="/contact.html" class="btn btn-outline btn-sm">Visit Us</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Offer -->
+      <section class="section section-surface" id="offeringsSection">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <div>
+              <div class="eyebrow">Core Divisions</div>
+              <h2 class="heading-lg" style="margin-bottom: 0;">What We Offer</h2>
+            </div>
+            <a href="/products.html" class="btn btn-outline">Browse Complete Catalog</a>
+          </div>
+          <div class="grid-3" id="offeringsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section class="section" id="featuredProductsSection">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <div>
+              <div class="eyebrow">Showroom Highlights</div>
+              <h2 class="heading-lg" style="margin-bottom: 0;">Featured Products &amp; Developments</h2>
+            </div>
+            <a href="/products.html" class="btn btn-primary">View All Products</a>
+          </div>
+          <div class="grid-3" id="featuredProductsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Message from the MD/CEO -->
+      <section class="section section-wine" id="mdMessageSection">
+        <div class="container">
+          <div class="md-quote-box" data-reveal="scale">
+            <div class="md-portrait">
+              <img id="mdPortraitImg" src="/assets/images/staff-declan.svg" alt="High Chief Declan Oguine" />
+            </div>
+            <div>
+              <div class="eyebrow" id="mdQuoteTitle">Message from the MD/CEO</div>
+              <blockquote class="md-quote-text" id="mdQuoteBody"></blockquote>
+              <div>
+                <strong style="font-size: 1.15rem; display: block;" id="mdQuoteAuthor">High Chief Declan Oguine</strong>
+                <span style="color: #ead6da; font-size: 0.92rem;" id="mdQuoteRole">Managing Director &amp; Chief Executive Officer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Leadership & Staff Profile Cards -->
+      <section class="section" id="leadershipSection">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <div>
+              <div class="eyebrow">Leadership &amp; Management</div>
+              <h2 class="heading-lg" style="margin-bottom: 0;">Meet Our Executive Team</h2>
+            </div>
+            <a href="/staff.html" class="btn btn-outline">Open Staff Profile Page →</a>
+          </div>
+          <div class="staff-grid" id="homeStaffGrid"></div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us & Who We Serve -->
+      <section class="section section-surface">
+        <div class="container">
+          <div class="section-header-center" data-reveal="up">
+            <div class="eyebrow">The JP Rocks Advantage</div>
+            <h2 class="heading-lg">Why Choose JP Rocks International</h2>
+            <p class="lead">
+              Built on quality, integrity, customer-first service, and continuous growth since 2014.
+            </p>
+          </div>
+          <div class="grid-3" id="whyChooseGrid"></div>
+        </div>
+      </section>
+
+      <!-- Strategic Partners Preview -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header" data-reveal="up">
+            <div>
+              <div class="eyebrow">Global Manufacturer Alliances</div>
+              <h2 class="heading-lg" style="margin-bottom: 0;">Our Strategic Partners</h2>
+            </div>
+            <a href="/partners.html" class="btn btn-outline">Explore All Partners</a>
+          </div>
+          <div class="grid-3" id="homePartnersGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/home.js"></script>
+  </body>
+</html>
