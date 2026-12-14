@@ -5,7 +5,7 @@
 (function (global) {
   const API_BASE =
     window.location.protocol === 'file:'
-      ? 'http://localhost:5000'
+      ? 'https://jprocks.onrender.com'
       : window.location.origin;
 
   function isVideoMedia(url, explicitType = '') {
