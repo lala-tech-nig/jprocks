@@ -7,6 +7,7 @@
     ICONS,
     escapeHtml,
     resolveAssetUrl,
+    getCategoryFallbackImage,
     isVideoMedia,
     getVideoPosterUrl,
     renderMediaElement,
@@ -416,40 +417,86 @@
   /* ========================================================================
      Product Card & Product Quick-View + Quote Request Modal
      ======================================================================== */
-  function renderProductCard(product, index = 0) {
-    const imgUrl = resolveAssetUrl(product.imageUrl, { width: 900 }) || '/assets/images/hero-empolo-bathroom.svg';
+  function renderProductCard(product, index = 0, options = {}) {
+    const {
+      enableCompare = false,
+      enableBasket = false,
+      isCompared = false,
+      inBasket = false,
+    } = options;
+
+    const fallbackUrl = getCategoryFallbackImage(product.category);
     const hasVideo = Boolean(product.videoUrl) || isVideoMedia(product.imageUrl, product.mediaType);
     const thumbMedia =
       isVideoMedia(product.imageUrl, product.mediaType)
         ? renderMediaElement({
             url: product.imageUrl,
-            posterUrl: getVideoPosterUrl(product.imageUrl),
+            posterUrl: getVideoPosterUrl(product.imageUrl) || fallbackUrl,
             mediaType: 'video',
+            category: product.category,
             autoplay: true,
             muted: true,
             loop: true,
             controls: false,
           })
-        : `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(product.name)}" loading="lazy" />`;
+        : renderMediaElement({
+            url: product.imageUrl || fallbackUrl,
+            category: product.category,
+            alt: product.name,
+            width: 900,
+          });
 
     return `
-      <article class="card product-card" data-reveal="up" data-delay="${(index % 4) * 75}">
+      <article class="card product-card" data-reveal="up" data-delay="${(index % 4) * 65}">
         <div class="product-thumb">
           ${thumbMedia}
           ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ''}
           ${hasVideo ? `<span class="media-video-pill">▶ Video</span>` : ''}
         </div>
         <div class="product-body">
-          <div class="product-cat">${escapeHtml(product.category)}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+            <div class="product-cat" style="margin-bottom:0;">${escapeHtml(product.category)}</div>
+            <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">${escapeHtml(
+              product.brand || ''
+            )}</span>
+          </div>
           <h3 class="product-title">${escapeHtml(product.name)}</h3>
           <p class="product-desc">${escapeHtml(product.shortDescription)}</p>
+          <div class="product-meta-chips">
+            ${product.sku ? `<span class="product-meta-chip">SKU: ${escapeHtml(product.sku)}</span>` : ''}
+            ${product.originCountry ? `<span class="product-meta-chip">${escapeHtml(product.originCountry)}</span>` : ''}
+            ${product.tier ? `<span class="product-meta-chip">${escapeHtml(product.tier)}</span>` : ''}
+            <span class="product-meta-chip" style="color:${
+              product.inStock !== false ? '#2b8a3e' : '#8f5c00'
+            };">${product.inStock !== false ? 'In Stock' : 'On Order'}</span>
+          </div>
           <div class="product-footer">
             <span class="product-price">${escapeHtml(product.priceLabel || 'Request Quote')}</span>
-            <button class="btn btn-primary btn-sm view-product-btn" data-product-id="${escapeHtml(
-              product._id
-            )}">
-              Details &amp; Quote
-            </button>
+            <div class="product-card-actions">
+              ${
+                enableCompare
+                  ? `<button type="button" class="icon-action-btn compare-toggle-btn ${
+                      isCompared ? 'active' : ''
+                    }" data-product-id="${escapeHtml(product._id)}" title="Compare specs">
+                      ${isCompared ? '✓ Comparing' : '+ Compare'}
+                    </button>`
+                  : ''
+              }
+              ${
+                enableBasket
+                  ? `<button type="button" class="icon-action-btn basket-toggle-btn ${
+                      inBasket ? 'active' : ''
+                    }" data-product-id="${escapeHtml(product._id)}" title="Add to Quote Basket">
+                      ${inBasket ? '✓ In Quote' : '+ Quote'}
+                    </button>`
+                  : ''
+              }
+              <button type="button" class="btn btn-primary btn-sm view-product-btn" data-product-id="${escapeHtml(
+                product._id
+              )}">
+                Details
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -706,6 +753,7 @@
     renderProductCard,
     openProductModal,
     bindProductModalTriggers,
+    ensureModalRoot,
     initScrollReveals,
   };
 })(window);

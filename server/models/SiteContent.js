@@ -61,6 +61,29 @@ const simpleCardSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const marqueeBrandSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    category: { type: String, default: '' },
+    logoUrl: { type: String, required: true },
+    href: { type: String, default: '/products.html' },
+  },
+  { _id: false }
+);
+
+const mediaReelSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    subtitle: { type: String, default: '' },
+    tag: { type: String, default: 'Showroom Reel' },
+    mediaType: { type: String, enum: ['image', 'video'], default: 'image' },
+    mediaUrl: { type: String, required: true },
+    posterUrl: { type: String, default: '' },
+    linkUrl: { type: String, default: '/products.html' },
+  },
+  { _id: false }
+);
+
 const siteContentSchema = new mongoose.Schema(
   {
     key: { type: String, unique: true, default: 'main' },
@@ -103,6 +126,25 @@ const siteContentSchema = new mongoose.Schema(
         suffix: { type: String, default: '' },
       },
     ],
+    brandMarquee: {
+      eyebrow: { type: String, default: 'Global Supply & OEM Network' },
+      title: { type: String, default: 'Brands We Work With' },
+      subtitle: {
+        type: String,
+        default: 'Direct manufacturer alliances powering Nigeria’s finest residential, commercial, and solar projects.',
+      },
+      topRowBrands: [marqueeBrandSchema],
+      bottomRowBrands: [marqueeBrandSchema],
+    },
+    mediaShowcase: {
+      eyebrow: { type: String, default: 'Visual Experience' },
+      title: { type: String, default: 'Inside Our Finishes, Solar & Architectural Projects' },
+      subtitle: {
+        type: String,
+        default: 'High-definition project reels, showroom tours, and real material showcases curated across Nigeria.',
+      },
+      reels: [mediaReelSchema],
+    },
     about: {
       headline: { type: String, default: 'Refined Living & Modern Infrastructure' },
       intro: { type: String, default: '' },

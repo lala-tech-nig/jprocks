@@ -63,12 +63,25 @@
     return url;
   }
 
+  function getCategoryFallbackImage(category = '') {
+    const c = String(category).toLowerCase();
+    if (c.includes('turkey') || c.includes('door')) return '/assets/images/hero-turkey-door.svg';
+    if (c.includes('tile')) return '/assets/images/hero-tiles.svg';
+    if (c.includes('solar')) return '/assets/images/hero-solar-power.svg';
+    if (c.includes('real estate') || c.includes('property')) return '/assets/images/hero-real-estate.svg';
+    if (c.includes('shower') || c.includes('accessor')) return '/assets/images/product-shower-mixer.svg';
+    if (c.includes('tub')) return '/assets/images/product-bathtub.svg';
+    if (c.includes('staff')) return '/assets/images/staff-declan.svg';
+    return '/assets/images/hero-empolo-bathroom.svg';
+  }
+
   function renderMediaElement(opts = {}) {
     const {
       url = '',
       videoUrl = '',
       posterUrl = '',
       mediaType = '',
+      category = '',
       alt = 'JP Rocks International',
       className = '',
       style = '',
@@ -81,15 +94,16 @@
 
     const effectiveUrl = videoUrl && (mediaType === 'video' || !url) ? videoUrl : url;
     const isVid = isVideoMedia(effectiveUrl, mediaType);
+    const fallbackUrl = getCategoryFallbackImage(category);
 
     if (isVid) {
       const optimizedVid = resolveAssetUrl(effectiveUrl);
-      const poster = getVideoPosterUrl(effectiveUrl, posterUrl);
+      const poster = getVideoPosterUrl(effectiveUrl, posterUrl) || fallbackUrl;
       return `<video
         class="${escapeHtml(className)}"
         style="${escapeHtml(style)}"
         src="${escapeHtml(optimizedVid)}"
-        ${poster ? `poster="${escapeHtml(poster)}"` : ''}
+        poster="${escapeHtml(poster)}"
         ${autoplay ? 'autoplay' : ''}
         ${muted ? 'muted' : ''}
         ${loop ? 'loop' : ''}
@@ -102,9 +116,10 @@
     return `<img
       class="${escapeHtml(className)}"
       style="${escapeHtml(style)}"
-      src="${escapeHtml(resolveAssetUrl(effectiveUrl, { width }))}"
+      src="${escapeHtml(resolveAssetUrl(effectiveUrl, { width }) || fallbackUrl)}"
       alt="${escapeHtml(alt)}"
       loading="lazy"
+      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(fallbackUrl)}';}"
     />`;
   }
 
@@ -247,6 +262,7 @@
     apiFetch,
     getSiteContent,
     resolveAssetUrl,
+    getCategoryFallbackImage,
     isVideoMedia,
     optimizeCloudinaryUrl,
     getVideoPosterUrl,

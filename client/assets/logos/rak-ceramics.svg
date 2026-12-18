@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="220" height="64">
+  <rect width="220" height="64" rx="10" fill="#FFFFFF"/>
+  <polygon points="22,44 35,18 48,44" fill="none" stroke="#721C24" stroke-width="3"/>
+  <line x1="27" y1="36" x2="43" y2="36" stroke="#C59B48" stroke-width="2.5"/>
+  <text x="58" y="34" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#1B1517" letter-spacing="1.5">RAK</text>
+  <text x="58" y="49" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#721C24" letter-spacing="2.8">CERAMICS</text>
+</svg>

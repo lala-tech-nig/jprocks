@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Products | JP Rocks International</title>
+    <title>Products Catalog &amp; Spec Studio | JP Rocks International</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,29 +18,98 @@
     <main>
       <section class="page-banner">
         <div class="container">
-          <div class="eyebrow">Catalog &amp; Solutions</div>
+          <div class="eyebrow">Real Top Brands • Technical Specs • Multi-Item Quote</div>
           <h1 class="heading-xl" id="productsBannerTitle">Our Product Catalog</h1>
-          <p class="lead" id="productsBannerSubtitle" style="max-width: 740px;"></p>
+          <p class="lead" id="productsBannerSubtitle" style="max-width: 760px;"></p>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <div class="filter-toolbar" data-reveal="up">
-            <div class="filter-pills" id="productCategoryFilters"></div>
-            <div class="search-box">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input type="search" id="productSearchInput" placeholder="Search products, Empolo, solar..." />
+          <!-- Category Pills -->
+          <div class="filter-pills" id="productCategoryFilters" style="margin-bottom: 1.25rem;" data-reveal="up"></div>
+
+          <!-- Advanced Multi-Facet Filter Panel -->
+          <div class="products-filter-panel" data-reveal="up" data-delay="60">
+            <div class="products-controls-row">
+              <div class="search-box" style="min-width: 0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="search"
+                  id="productSearchInput"
+                  placeholder="Search by product, SKU, spec, brand..."
+                />
+              </div>
+
+              <select class="form-control" id="brandFilterSelect" aria-label="Filter by Brand">
+                <option value="All">All Brands</option>
+              </select>
+
+              <select class="form-control" id="tierFilterSelect" aria-label="Filter by Tier">
+                <option value="All">All Tiers</option>
+                <option value="Flagship">Flagship</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Estate">Estate</option>
+              </select>
+
+              <select class="form-control" id="sortSelect" aria-label="Sort Products">
+                <option value="order">Sort: Recommended</option>
+                <option value="name_asc">Name: A → Z</option>
+                <option value="name_desc">Name: Z → A</option>
+                <option value="brand_asc">Brand: A → Z</option>
+                <option value="newest">Newest Arrivals</option>
+              </select>
+
+              <button type="button" class="btn btn-outline btn-sm" id="clearAllFiltersBtn">
+                Reset
+              </button>
+            </div>
+
+            <div class="products-subbar">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;" id="quickFilterChips">
+                <label class="filter-pill" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <input type="checkbox" id="inStockOnlyToggle" /> In Stock Only
+                </label>
+                <label class="filter-pill" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <input type="checkbox" id="heroOnlyToggle" /> Hero Showcase
+                </label>
+                <span style="font-size: 0.84rem; color: var(--text-muted); margin-left: 0.35rem;" id="productCountSummary"></span>
+              </div>
+
+              <div class="view-toggle-group" role="group" aria-label="Catalog View Mode">
+                <button type="button" class="view-toggle-btn active" data-view="grid">Grid View</button>
+                <button type="button" class="view-toggle-btn" data-view="list">Spec List View</button>
+              </div>
             </div>
           </div>
 
-          <div class="grid-3" id="productsCatalogGrid"></div>
+          <!-- Products Catalog Grid / List -->
+          <div class="grid-3 products-grid-view" id="productsCatalogGrid"></div>
         </div>
       </section>
     </main>
+
+    <!-- Floating Compare & Quote Basket Dock -->
+    <div class="floating-product-dock" id="productActionDock" aria-live="polite">
+      <span id="dockStatusText" style="font-size: 0.86rem; font-weight: 600;"></span>
+      <button type="button" class="btn btn-ghost-light btn-sm" id="openCompareBtn" style="display: none;">
+        Compare Specs
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="openQuoteBasketBtn" style="display: none;">
+        Quote Basket
+      </button>
+      <button
+        type="button"
+        id="clearSelectionsBtn"
+        style="background: transparent; border: none; color: #d8c8cb; font-size: 0.8rem; cursor: pointer;"
+      >
+        Clear
+      </button>
+    </div>
 
     <footer id="site-footer"></footer>
 

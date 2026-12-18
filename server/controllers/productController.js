@@ -11,11 +11,20 @@ function makeSlug(name) {
 
 exports.listProducts = async (req, res, next) => {
   try {
-    const { category, search, featured, hero } = req.query;
+    const { category, brand, tier, inStock, search, featured, hero, sort } = req.query;
     const query = {};
 
     if (category && category !== 'All') {
       query.category = category;
+    }
+    if (brand && brand !== 'All') {
+      query.brand = brand;
+    }
+    if (tier && tier !== 'All') {
+      query.tier = tier;
+    }
+    if (inStock === 'true') {
+      query.inStock = true;
     }
     if (featured === 'true') {
       query.isFeatured = true;
@@ -25,10 +34,27 @@ exports.listProducts = async (req, res, next) => {
     }
     if (search && search.trim()) {
       const rx = new RegExp(search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-      query.$or = [{ name: rx }, { shortDescription: rx }, { brand: rx }, { category: rx }];
+      query.$or = [
+        { name: rx },
+        { shortDescription: rx },
+        { brand: rx },
+        { category: rx },
+        { sku: rx },
+        { tags: rx },
+      ];
     }
 
-    const products = await Product.find(query).sort({ order: 1, createdAt: -1 }).lean();
+    const sortMap = {
+      order: { order: 1, createdAt: -1 },
+      name_asc: { name: 1 },
+      name_desc: { name: -1 },
+      brand_asc: { brand: 1, name: 1 },
+      newest: { createdAt: -1 },
+    };
+
+    const products = await Product.find(query)
+      .sort(sortMap[sort] || sortMap.order)
+      .lean();
     res.json(products);
   } catch (err) {
     next(err);

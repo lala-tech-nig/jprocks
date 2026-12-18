@@ -799,6 +799,459 @@ textarea {
 }
 
 /* ==========================================================================
+   Dual Parallel Sliding Brand Logos Marquee (Below 2500+ Stats)
+   ========================================================================== */
+.brand-marquee-section {
+  padding: 4rem 0 4.25rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf7f8 50%, #ffffff 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-stack {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  position: relative;
+}
+
+.marquee-stack::before,
+.marquee-stack::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.marquee-stack::before {
+  left: 0;
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.marquee-stack::after {
+  right: 0;
+  background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 0.35rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-track.slide-left {
+  animation: marqueeSlideLeft 34s linear infinite;
+}
+
+.marquee-track.slide-right {
+  animation: marqueeSlideRight 36s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-brand-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.85rem 1.35rem;
+  min-width: 265px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.32s var(--ease-out), border-color 0.25s ease, box-shadow 0.32s ease;
+}
+
+.marquee-brand-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--wine);
+  box-shadow: var(--shadow-sm);
+}
+
+.marquee-brand-card img {
+  height: 40px;
+  width: 132px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.marquee-brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.marquee-brand-meta strong {
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.marquee-brand-meta span {
+  font-size: 0.72rem;
+  color: var(--wine);
+  font-weight: 600;
+}
+
+@keyframes marqueeSlideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeSlideRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   Media Showcase & Image-Backed Offering Cards
+   ========================================================================== */
+.media-reels-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  grid-auto-rows: 250px;
+  gap: 1.25rem;
+}
+
+.media-reel-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #1b0e11;
+  box-shadow: var(--shadow-sm);
+  display: block;
+}
+
+.media-reel-card.featured-reel {
+  grid-row: span 2;
+}
+
+.media-reel-card img,
+.media-reel-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.media-reel-card:hover img,
+.media-reel-card:hover video {
+  transform: scale(1.08);
+}
+
+.media-reel-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(20, 7, 10, 0.05) 30%, rgba(27, 10, 14, 0.9) 100%);
+  color: #ffffff;
+}
+
+.media-reel-tag {
+  align-self: flex-start;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f4d898;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.offering-media-header {
+  position: relative;
+  height: 190px;
+  margin: -2rem -2rem 1.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.offering-media-header img,
+.offering-media-header video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease-out);
+}
+
+.pillar-card:hover .offering-media-header img,
+.pillar-card:hover .offering-media-header video {
+  transform: scale(1.07);
+}
+
+.offering-media-badge {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   Standout Products Page: Advanced Filters, List View, Compare & Quote Tray
+   ========================================================================== */
+.products-filter-panel {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.products-controls-row {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(150px, 1fr)) auto;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.products-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.view-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.view-toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.view-toggle-btn.active {
+  background: var(--wine);
+  color: #ffffff;
+}
+
+.product-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 0.85rem;
+}
+
+.product-meta-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.product-card-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.icon-action-btn {
+  padding: 0.46rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.icon-action-btn:hover,
+.icon-action-btn.active {
+  border-color: var(--wine);
+  background: var(--wine-tint);
+  color: var(--wine);
+}
+
+.products-grid-view.list-mode {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.products-grid-view.list-mode .product-card {
+  flex-direction: row;
+  min-height: 230px;
+}
+
+.products-grid-view.list-mode .product-thumb {
+  width: 310px;
+  flex-shrink: 0;
+  aspect-ratio: auto;
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+}
+
+.floating-product-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%) translateY(120px);
+  z-index: 950;
+  background: rgba(27, 14, 17, 0.95);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 0.65rem 1.25rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  transition: transform 0.35s var(--ease-out);
+  max-width: calc(100vw - 2rem);
+}
+
+.floating-product-dock.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table th {
+  width: 170px;
+  color: var(--wine);
+  font-weight: 700;
+  background: var(--bg-surface);
+}
+
+/* Extra Website Motion & Hover Polish */
+.card {
+  position: relative;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.25) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-out);
+  pointer-events: none;
+}
+
+.card:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.ambient-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (max-width: 1080px) {
+  .media-reels-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 220px;
+  }
+  .media-reel-card.featured-reel {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .products-controls-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .media-reels-grid {
+    grid-template-columns: 1fr;
+  }
+  .media-reel-card.featured-reel {
+    grid-column: span 1;
+  }
+  .products-controls-row {
+    grid-template-columns: 1fr;
+  }
+  .products-grid-view.list-mode .product-card {
+    flex-direction: column;
+  }
+  .products-grid-view.list-mode .product-thumb {
+    width: 100%;
+    height: 220px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ==========================================================================
    Cards, Pillars, Products, Partners & Gallery
    ========================================================================== */
 .grid-2 {

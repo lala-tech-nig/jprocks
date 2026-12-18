@@ -4,7 +4,8 @@
   "description": "JP Rocks International Express + MongoDB CMS Backend",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node tests/verifyCatalogAndApi.js"
   },
   "keywords": [
     "express",

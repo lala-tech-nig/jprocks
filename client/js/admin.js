@@ -569,6 +569,30 @@
   function renderHeroTab() {
     const slides = JSON.parse(JSON.stringify(state.site.heroSlides || []));
     const interval = state.site.heroSettings?.autoplayIntervalMs || 5500;
+    const bm = state.site.brandMarquee || {};
+    const ms = state.site.mediaShowcase || {};
+
+    const serializeBrands = (arr) =>
+      (arr || []).map((b) => `${b.name} :: ${b.category || ''} :: ${b.logoUrl} :: ${b.href || '/products.html'}`).join('\n');
+    const parseBrands = (text) =>
+      linesToArr(text).map((line) => {
+        const [name, category, logoUrl, href] = line.split('::').map((x) => (x || '').trim());
+        return { name, category, logoUrl: logoUrl || '/assets/logos/empolo.svg', href: href || '/products.html' };
+      });
+    const serializeReels = (arr) =>
+      (arr || []).map((r) => `${r.title} :: ${r.tag || ''} :: ${r.mediaType || 'image'} :: ${r.mediaUrl} :: ${r.subtitle || ''} :: ${r.linkUrl || '/products.html'}`).join('\n');
+    const parseReels = (text) =>
+      linesToArr(text).map((line) => {
+        const [title, tag, mediaType, mediaUrl, subtitle, linkUrl] = line.split('::').map((x) => (x || '').trim());
+        return {
+          title,
+          tag,
+          mediaType: mediaType === 'video' ? 'video' : 'image',
+          mediaUrl,
+          subtitle,
+          linkUrl: linkUrl || '/products.html',
+        };
+      });
 
     contentArea.innerHTML = `
       <form id="heroSlidesForm" class="admin-panel">
@@ -576,7 +600,7 @@
           <h3 class="heading-md" style="margin:0;">Hero Product Carousel Slides</h3>
           <div style="display:flex; gap:0.6rem;">
             <button type="button" class="btn btn-outline btn-sm" id="addSlideBtn">+ Add Slide</button>
-            <button type="submit" class="btn btn-primary btn-sm">Save Carousel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Carousel &amp; Media</button>
           </div>
         </div>
         <div class="form-group" style="max-width:280px; margin-bottom:1.25rem;">
@@ -584,6 +608,21 @@
           <input type="number" class="form-control" id="heroInterval" value="${interval}" min="2000" step="500" />
         </div>
         <div id="slidesRepeater"></div>
+
+        <h3 class="heading-md" style="margin:2rem 0 0.75rem;">Parallel Sliding Brand Logos Marquee (Below 2500+ Stats)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Marquee Title</label><input class="form-control" id="bmTitle" value="${escapeHtml(bm.title || 'Brands We Work With')}" /></div>
+          <div class="form-group"><label>Marquee Eyebrow</label><input class="form-control" id="bmEyebrow" value="${escapeHtml(bm.eyebrow || 'Global Supply & OEM Network')}" /></div>
+          <div class="form-group full"><label>Top Row Brands (one per line: Name :: Category :: LogoURL :: LinkURL)</label><textarea class="form-control" id="bmTop" style="min-height:105px;">${escapeHtml(serializeBrands(bm.topRowBrands))}</textarea></div>
+          <div class="form-group full"><label>Bottom Row Brands (one per line: Name :: Category :: LogoURL :: LinkURL)</label><textarea class="form-control" id="bmBottom" style="min-height:105px;">${escapeHtml(serializeBrands(bm.bottomRowBrands))}</textarea></div>
+        </div>
+
+        <h3 class="heading-md" style="margin:2rem 0 0.75rem;">Home Visual Experience Reels (Images &amp; Videos)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Showcase Title</label><input class="form-control" id="msTitle" value="${escapeHtml(ms.title || '')}" /></div>
+          <div class="form-group"><label>Showcase Subtitle</label><input class="form-control" id="msSubtitle" value="${escapeHtml(ms.subtitle || '')}" /></div>
+          <div class="form-group full"><label>Reels (one per line: Title :: Tag :: image|video :: MediaURL :: Subtitle :: LinkURL)</label><textarea class="form-control" id="msReels" style="min-height:115px;">${escapeHtml(serializeReels(ms.reels))}</textarea></div>
+        </div>
       </form>
     `;
 
@@ -677,6 +716,19 @@
             autoplayIntervalMs: Number(document.getElementById('heroInterval').value) || 5500,
           },
           heroSlides: slides,
+          brandMarquee: {
+            ...bm,
+            title: document.getElementById('bmTitle').value.trim(),
+            eyebrow: document.getElementById('bmEyebrow').value.trim(),
+            topRowBrands: parseBrands(document.getElementById('bmTop').value),
+            bottomRowBrands: parseBrands(document.getElementById('bmBottom').value),
+          },
+          mediaShowcase: {
+            ...ms,
+            title: document.getElementById('msTitle').value.trim(),
+            subtitle: document.getElementById('msSubtitle').value.trim(),
+            reels: parseReels(document.getElementById('msReels').value),
+          },
         });
       } catch (err) {
         showToast(err.message, 'error');
@@ -970,9 +1022,20 @@
         </div>
         <div class="form-group"><label>Brand</label><input class="form-control" id="pBrand" value="${escapeHtml(p.brand || 'Empolo')}" /></div>
         <div class="form-group"><label>SKU / Code</label><input class="form-control" id="pSku" value="${escapeHtml(p.sku || '')}" /></div>
+        <div class="form-group"><label>Tier</label>
+          <select class="form-control" id="pTier">
+            ${['Flagship', 'Luxury', 'Commercial', 'Residential', 'Estate']
+              .map((t) => `<option value="${t}" ${p.tier === t ? 'selected' : ''}>${t}</option>`)
+              .join('')}
+          </select>
+        </div>
+        <div class="form-group"><label>Origin Country</label><input class="form-control" id="pOrigin" value="${escapeHtml(p.originCountry || 'Global Certified')}" /></div>
+        <div class="form-group"><label>Dimensions</label><input class="form-control" id="pDim" value="${escapeHtml(p.dimensions || '')}" placeholder="e.g. 1200 x 600 x 9 mm" /></div>
+        <div class="form-group"><label>Warranty</label><input class="form-control" id="pWarranty" value="${escapeHtml(p.warranty || '5-Year Warranty')}" /></div>
         <div class="form-group"><label>Price / Quote Label</label><input class="form-control" id="pPrice" value="${escapeHtml(p.priceLabel || 'Request Quote')}" /></div>
         <div class="form-group"><label>Badge</label><input class="form-control" id="pBadge" value="${escapeHtml(p.badge || '')}" placeholder="e.g. Flagship Empolo" /></div>
         <div class="form-group"><label>Display Order</label><input class="form-control" type="number" id="pOrder" value="${p.order ?? 0}" /></div>
+        <div class="form-group"><label>Tags (comma-separated)</label><input class="form-control" id="pTags" value="${escapeHtml((p.tags || []).join(', '))}" /></div>
         ${uploadFieldMarkup('pImg', 'Primary Product Image / Video Poster (Cloudinary) *', p.imageUrl || '/assets/images/hero-empolo-bathroom.svg', { folder: 'products' })}
         ${uploadFieldMarkup('pVid', 'Product Demo Video URL (Cloudinary Video, optional)', p.videoUrl || '', { folder: 'products', accept: 'video/*', buttonText: 'Upload Video' })}
         <div class="form-group full"><label>Additional Gallery Images / Videos (one Cloudinary URL per line)</label><textarea class="form-control" id="pGallery" style="min-height:70px;" placeholder="https://res.cloudinary.com/...">${escapeHtml(arrToLines(p.galleryImages))}</textarea></div>
@@ -1004,6 +1067,14 @@
         category: document.getElementById('pCat').value,
         brand: document.getElementById('pBrand').value.trim(),
         sku: document.getElementById('pSku').value.trim(),
+        tier: document.getElementById('pTier').value,
+        originCountry: document.getElementById('pOrigin').value.trim(),
+        dimensions: document.getElementById('pDim').value.trim(),
+        warranty: document.getElementById('pWarranty').value.trim(),
+        tags: String(document.getElementById('pTags').value || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean),
         priceLabel: document.getElementById('pPrice').value.trim(),
         badge: document.getElementById('pBadge').value.trim(),
         order: Number(document.getElementById('pOrder').value) || 0,
@@ -1235,10 +1306,15 @@
       <form id="partnerEditorForm" class="form-grid">
         <div class="form-group"><label>Partner Name *</label><input class="form-control" id="ptName" required value="${escapeHtml(pt.name || '')}" /></div>
         <div class="form-group"><label>Category</label><input class="form-control" id="ptCat" value="${escapeHtml(pt.category || '')}" /></div>
+        <div class="form-group"><label>Partnership Tier</label><input class="form-control" id="ptTier" value="${escapeHtml(pt.partnershipTier || 'Strategic Partner')}" /></div>
+        <div class="form-group"><label>Partner Since (Year)</label><input class="form-control" id="ptSince" value="${escapeHtml(pt.partnerSince || '2018')}" /></div>
         <div class="form-group"><label>Country / Region</label><input class="form-control" id="ptCountry" value="${escapeHtml(pt.country || '')}" /></div>
-        <div class="form-group"><label>Website URL</label><input class="form-control" id="ptWeb" value="${escapeHtml(pt.websiteUrl || '')}" /></div>
-        ${uploadFieldMarkup('ptLogo', 'Partner Logo URL / Upload (optional)', pt.logoUrl || '', { folder: 'partners', accept: 'image/*' })}
+        <div class="form-group"><label>Headquarters</label><input class="form-control" id="ptHq" value="${escapeHtml(pt.headquarters || '')}" /></div>
+        <div class="form-group full"><label>Website URL</label><input class="form-control" id="ptWeb" value="${escapeHtml(pt.websiteUrl || '')}" /></div>
+        ${uploadFieldMarkup('ptLogo', 'Partner Logo URL / Upload', pt.logoUrl || '', { folder: 'partners', accept: 'image/*' })}
         <div class="form-group full"><label>Description *</label><textarea class="form-control" id="ptDesc" required style="min-height:95px;">${escapeHtml(pt.description || '')}</textarea></div>
+        <div class="form-group full"><label>Partnership Scope Highlights (one per line)</label><textarea class="form-control" id="ptHighlights" style="min-height:85px;">${escapeHtml(arrToLines(pt.highlights))}</textarea></div>
+        <div class="form-group full"><label>Supplied Product Lines (comma-separated)</label><input class="form-control" id="ptLines" value="${escapeHtml((pt.productLines || []).join(', '))}" /></div>
         <div class="form-group full" style="display:flex; justify-content:flex-end;">
           <button type="submit" class="btn btn-primary">${isEdit ? 'Save Partner' : 'Add Partner'}</button>
         </div>
@@ -1251,10 +1327,18 @@
       const payload = {
         name: document.getElementById('ptName').value.trim(),
         category: document.getElementById('ptCat').value.trim(),
+        partnershipTier: document.getElementById('ptTier').value.trim(),
+        partnerSince: document.getElementById('ptSince').value.trim(),
         country: document.getElementById('ptCountry').value.trim(),
+        headquarters: document.getElementById('ptHq').value.trim(),
         websiteUrl: document.getElementById('ptWeb').value.trim(),
         logoUrl: document.getElementById('ptLogo').value.trim(),
         description: document.getElementById('ptDesc').value.trim(),
+        highlights: linesToArr(document.getElementById('ptHighlights').value),
+        productLines: String(document.getElementById('ptLines').value || '')
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
       };
       try {
         if (isEdit) {

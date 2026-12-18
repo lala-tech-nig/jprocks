@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="220" height="64">
+  <rect width="220" height="64" rx="10" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="20" height="24" rx="2" fill="none" stroke="#1B1517" stroke-width="2.4"/>
+  <line x1="26" y1="20" x2="26" y2="44" stroke="#721C24" stroke-width="2"/>
+  <text x="50" y="38" font-family="Georgia, serif" font-size="16.5" font-weight="700" fill="#1B1517" letter-spacing="2">PORCELANOSA</text>
+</svg>

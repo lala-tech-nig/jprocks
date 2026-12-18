@@ -7,6 +7,7 @@
     apiFetch,
     getSiteContent,
     resolveAssetUrl,
+    getCategoryFallbackImage,
     isVideoMedia,
     renderMediaElement,
     escapeHtml,
@@ -87,6 +88,91 @@
     );
     document.querySelectorAll('.stat-value').forEach((el) => counterObserver.observe(el));
 
+    // 2b. Dual Parallel Sliding "Brands We Work With" Logo Marquee
+    const bm = site.brandMarquee || {};
+    document.getElementById('marqueeEyebrow').textContent =
+      bm.eyebrow || 'Global Supply & OEM Network';
+    document.getElementById('marqueeTitle').textContent = bm.title || 'Brands We Work With';
+    document.getElementById('marqueeSubtitle').textContent = bm.subtitle || '';
+
+    const buildBrandCards = (list) =>
+      [...list, ...list]
+        .map(
+          (b) => `
+          <a class="marquee-brand-card" href="${escapeHtml(b.href || '/products.html')}">
+            <img src="${escapeHtml(resolveAssetUrl(b.logoUrl))}" alt="${escapeHtml(
+            b.name
+          )}" loading="lazy" />
+            <div class="marquee-brand-meta">
+              <strong>${escapeHtml(b.name)}</strong>
+              <span>${escapeHtml(b.category || 'Authorized Partner')}</span>
+            </div>
+          </a>`
+        )
+        .join('');
+
+    const topBrands = bm.topRowBrands?.length
+      ? bm.topRowBrands
+      : partners.slice(0, 4).map((p) => ({
+          name: p.name,
+          category: p.category,
+          logoUrl: p.logoUrl || '/assets/logos/empolo.svg',
+          href: '/partners.html',
+        }));
+    const bottomBrands = bm.bottomRowBrands?.length
+      ? bm.bottomRowBrands
+      : [...topBrands].reverse();
+
+    document.getElementById('marqueeTopTrack').innerHTML = buildBrandCards(topBrands);
+    document.getElementById('marqueeBottomTrack').innerHTML = buildBrandCards(bottomBrands);
+
+    // 2c. Media, Image & Video Showcase Reels
+    const ms = site.mediaShowcase || {};
+    document.getElementById('showcaseEyebrow').textContent =
+      ms.eyebrow || 'Visual Experience • Photo & Video Showcase';
+    document.getElementById('showcaseTitle').textContent =
+      ms.title || 'Experience Every Finish Before You Build';
+    document.getElementById('showcaseSubtitle').textContent = ms.subtitle || '';
+
+    const reels = ms.reels || [];
+    document.getElementById('mediaReelsGrid').innerHTML = reels
+      .slice(0, 5)
+      .map((reel, idx) => {
+        const mediaHtml = renderMediaElement({
+          url: reel.mediaUrl,
+          posterUrl: reel.posterUrl,
+          mediaType: reel.mediaType,
+          category: reel.tag,
+          alt: reel.title,
+          autoplay: true,
+          muted: true,
+          loop: true,
+          controls: false,
+          width: idx === 0 ? 1400 : 900,
+        });
+        return `
+          <a href="${escapeHtml(reel.linkUrl || '/products.html')}" class="media-reel-card ${
+          idx === 0 ? 'featured-reel' : ''
+        }" data-reveal="up" data-delay="${idx * 75}">
+            ${mediaHtml}
+            ${
+              reel.mediaType === 'video'
+                ? `<span class="media-video-pill">▶ Video Reel</span>`
+                : ''
+            }
+            <div class="media-reel-overlay">
+              <span class="media-reel-tag">${escapeHtml(reel.tag || 'Showcase')}</span>
+              <h3 style="font-family:var(--font-display); font-size:${
+                idx === 0 ? '1.85rem' : '1.25rem'
+              }; margin:0 0 0.25rem; line-height:1.15;">${escapeHtml(reel.title)}</h3>
+              <p style="margin:0; font-size:0.84rem; color:#eadde0;">${escapeHtml(
+                reel.subtitle || ''
+              )}</p>
+            </div>
+          </a>`;
+      })
+      .join('');
+
     // 3. About Preview & Showroom Media (Cloudinary Image or Video)
     document.getElementById('aboutHeadline').textContent = site.about?.headline || '';
     const introParagraphs = String(site.about?.intro || '').split('\n\n');
@@ -102,13 +188,26 @@
       });
     }
 
-    // 4. What We Offer
+    // 4. What We Offer (Media-Backed Architectural Pillars)
     const offeringsGrid = document.getElementById('offeringsGrid');
     offeringsGrid.innerHTML = (site.offerings || [])
-      .map(
-        (off, idx) => `
+      .map((off, idx) => {
+        const mediaHtml = renderMediaElement({
+          url: off.imageUrl || getCategoryFallbackImage(off.title),
+          mediaType: off.mediaType,
+          category: off.title,
+          alt: off.title,
+          autoplay: true,
+          muted: true,
+          loop: true,
+          width: 900,
+        });
+        return `
         <article class="card pillar-card" data-reveal="up" data-delay="${idx * 90}">
-          <div class="pillar-num">${escapeHtml(off.number || `0${idx + 1}`)}</div>
+          <div class="offering-media-header">
+            ${mediaHtml}
+            <span class="offering-media-badge">${escapeHtml(off.number || `0${idx + 1}`)}</span>
+          </div>
           <h3 class="heading-md">${escapeHtml(off.title)}</h3>
           <p style="color:var(--text-secondary); font-size:0.94rem; margin:0;">${escapeHtml(
             off.summary
@@ -124,8 +223,8 @@
               .join('')}
           </ul>
         </article>
-      `
-      )
+      `;
+      })
       .join('');
 
     // 5. Featured Products
@@ -170,17 +269,26 @@
       )
       .join('');
 
-    // 9. Partners Preview
+    // 9. Partners Preview with Logos
     const partnersGrid = document.getElementById('homePartnersGrid');
     partnersGrid.innerHTML = partners
       .slice(0, 3)
       .map(
         (pt, idx) => `
-        <article class="card" style="padding:1.85rem;" data-reveal="up" data-delay="${idx * 85}">
-          <span class="staff-tag" style="background:var(--wine-tint); color:var(--wine); border-color:var(--wine-soft);">
-            ${escapeHtml(pt.country || 'Strategic Partner')}
-          </span>
-          <h3 class="heading-md" style="margin-top:0.85rem;">${escapeHtml(pt.name)}</h3>
+        <article class="card" style="padding:1.85rem; display:flex; flex-direction:column;" data-reveal="up" data-delay="${idx * 85}">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+            ${
+              pt.logoUrl
+                ? `<img src="${escapeHtml(resolveAssetUrl(pt.logoUrl))}" alt="${escapeHtml(
+                    pt.name
+                  )}" style="height:40px; max-width:140px; object-fit:contain;" />`
+                : `<strong style="color:var(--wine);">${escapeHtml(pt.name)}</strong>`
+            }
+            <span class="staff-tag" style="background:var(--wine-tint); color:var(--wine); border-color:var(--wine-soft);">
+              ${escapeHtml(pt.partnershipTier || pt.country || 'Partner')}
+            </span>
+          </div>
+          <h3 class="heading-md" style="margin-top:0.25rem;">${escapeHtml(pt.name)}</h3>
           <p style="font-size:0.84rem; font-weight:700; color:var(--gold); margin:0 0 0.65rem;">
             ${escapeHtml(pt.category)}
           </p>

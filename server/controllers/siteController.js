@@ -12,6 +12,8 @@ const ALLOWED_SITE_SECTIONS = [
   'heroSettings',
   'heroSlides',
   'stats',
+  'brandMarquee',
+  'mediaShowcase',
   'about',
   'missionVisionValues',
   'offerings',
